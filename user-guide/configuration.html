@@ -1,0 +1,2155 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="GNSS signal simulator on a GPU or a CPU — multi-constellation, multi-band, multi-element, with interference.">
+      
+      
+      
+        <link rel="canonical" href="https://rronkin.github.io/gnss-testbed-docs/user-guide/configuration.html">
+      
+      
+        <link rel="prev" href="../deploy/monitoring.html">
+      
+      
+        <link rel="next" href="signals.html">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/logo.svg">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>Configuration - GNSS Testbed Simulator</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+        <script src="../assets/iframe-worker-shim.js"></script>
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../assets/extra.css">
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#configuration" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../index.html" title="GNSS Testbed Simulator" class="md-header__button md-logo" aria-label="GNSS Testbed Simulator" data-md-component="logo">
+      
+  <img src="../assets/logo.svg" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            GNSS Testbed Simulator
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Configuration
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+    
+      
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../index.html" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../getting-started/index.html" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Get started
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../deploy/index.html" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Deploy
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="configuration.html" class="md-tabs__link">
+          
+  
+  
+    
+  
+  User guide
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../architecture.html" class="md-tabs__link">
+          
+  
+  
+    
+  
+  How it works
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../troubleshooting.html" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Troubleshooting
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+    
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../index.html" title="GNSS Testbed Simulator" class="md-nav__button md-logo" aria-label="GNSS Testbed Simulator" data-md-component="logo">
+      
+  <img src="../assets/logo.svg" alt="logo">
+
+    </a>
+    GNSS Testbed Simulator
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../getting-started/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Get started
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2" id="__nav_2_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Get started
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../getting-started/installation.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Installation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../deploy/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Deploy
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3" id="__nav_3_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Deploy
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../deploy/server.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Shared server
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../deploy/client.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Recording client
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../deploy/air-gapped.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Air-gapped networks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../deploy/monitoring.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Monitoring
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    User guide
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    User guide
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configuration
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="configuration.html" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configuration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#scenario" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Scenario
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Scenario">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#annotated-example" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Annotated example
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#time-and-place" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Time and place
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#satellites" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Satellites
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#antenna-elements" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Antenna elements
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#interference" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Interference
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#receiver-noise" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Receiver noise
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#simulator-parameters" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Simulator parameters
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Simulator parameters">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#choosing-a-sample-rate" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Choosing a sample rate
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#timing-rules" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Timing rules
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#accuracy-and-speed" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Accuracy and speed
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="signals.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Signals & interference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="inputs.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Input files
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="outputs.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Output files
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="ground-truth.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ground truth
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="examples.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Examples
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How it works
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    How it works
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../architecture.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../verification.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Signal fidelity
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../benchmarks.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Performance
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../troubleshooting.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Troubleshooting
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#scenario" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Scenario
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Scenario">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#annotated-example" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Annotated example
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#time-and-place" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Time and place
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#satellites" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Satellites
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#antenna-elements" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Antenna elements
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#interference" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Interference
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#receiver-noise" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Receiver noise
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#simulator-parameters" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Simulator parameters
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Simulator parameters">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#choosing-a-sample-rate" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Choosing a sample rate
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#timing-rules" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Timing rules
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#accuracy-and-speed" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Accuracy and speed
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="configuration">Configuration<a class="headerlink" href="#configuration" title="Permanent link">&para;</a></h1>
+<p class="lead">Two YAML files drive every run. They are kept apart because different people
+own them and they change at different rates.</p>
+
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>Says</th>
+<th>Owned by</th>
+<th>Lives on</th>
+<th>Changes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Scenario</strong> (for example <code>config/scenario_config.yaml</code>)</td>
+<td><em>What</em> to simulate: when, where, which signals, which array, which jammers</td>
+<td>Test engineer</td>
+<td>Client; sent with each run</td>
+<td>Every run</td>
+</tr>
+<tr>
+<td><strong><code>config/simulator_params.yaml</code></strong></td>
+<td><em>How</em> to simulate: sample rates, carriers, frame timing, filters, atmosphere</td>
+<td>Whoever runs the server</td>
+<td>Server; read at start-up</td>
+<td>Rarely</td>
+</tr>
+</tbody>
+</table>
+<p>Any field you leave out takes its default. A scenario of ten lines, like the
+<a href="../getting-started/index.html#look-at-the-scenario">quickstart</a>'s, is complete.</p>
+<h2 id="scenario">Scenario<a class="headerlink" href="#scenario" title="Permanent link">&para;</a></h2>
+<h3 id="annotated-example">Annotated example<a class="headerlink" href="#annotated-example" title="Permanent link">&para;</a></h3>
+<div class="language-yaml highlight"><span class="filename">scenario.yaml</span><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nt">scenario</span><span class="p">:</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="w">  </span><span class="c1"># ── When ──</span>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="w">  </span><span class="nt">start_epoch_utc</span><span class="p">:</span><span class="w"> </span><span class="s">"2026-01-15T08:00:00Z"</span><span class="w">   </span><span class="c1"># ISO 8601, UTC</span>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="w">  </span><span class="nt">duration_s</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">60.0</span>
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="w">  </span><span class="c1"># ── Where: either a static position… ──</span>
+</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="w">  </span><span class="nt">rx_latitude</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">32.08</span><span class="w">                        </span><span class="c1"># WGS-84, degrees north</span>
+</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="w">  </span><span class="nt">rx_longitude</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">34.78</span><span class="w">                       </span><span class="c1"># degrees east</span>
+</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="w">  </span><span class="nt">rx_altitude_m</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">50.0</span><span class="w">                       </span><span class="c1"># metres above the ellipsoid</span>
+</span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="w">  </span><span class="nt">rx_orientation</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">0.0</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">0.0</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">0.0</span><span class="p p-Indicator">]</span><span class="w">           </span><span class="c1"># yaw, pitch, roll in degrees</span>
+</span><span id="__span-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a><span class="w">  </span><span class="c1"># …or a trajectory, which overrides the static position</span>
+</span><span id="__span-0-12"><a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a><span class="w">  </span><span class="c1"># receiver_trajectory: "trajectories/flight.csv"</span>
+</span><span id="__span-0-13"><a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a>
+</span><span id="__span-0-14"><a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a><span class="w">  </span><span class="nt">elevation_mask_deg</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">10.0</span>
+</span><span id="__span-0-15"><a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a>
+</span><span id="__span-0-16"><a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a><span class="w">  </span><span class="c1"># ── Which signals ──</span>
+</span><span id="__span-0-17"><a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a><span class="w">  </span><span class="nt">satellites</span><span class="p">:</span>
+</span><span id="__span-0-18"><a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a><span class="w">    </span><span class="nt">rinex_nav_file</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span><span class="w">                    </span><span class="c1"># null: found in data/rinex/ by date</span>
+</span><span id="__span-0-19"><a id="__codelineno-0-19" name="__codelineno-0-19" href="#__codelineno-0-19"></a><span class="w">    </span><span class="nt">constellations</span><span class="p">:</span>
+</span><span id="__span-0-20"><a id="__codelineno-0-20" name="__codelineno-0-20" href="#__codelineno-0-20"></a><span class="w">      </span><span class="nt">GPS_L1</span><span class="p">:</span>
+</span><span id="__span-0-21"><a id="__codelineno-0-21" name="__codelineno-0-21" href="#__codelineno-0-21"></a><span class="w">        </span><span class="nt">enabled</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+</span><span id="__span-0-22"><a id="__codelineno-0-22" name="__codelineno-0-22" href="#__codelineno-0-22"></a><span class="w">        </span><span class="nt">common_power_dbm</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">-130.0</span>
+</span><span id="__span-0-23"><a id="__codelineno-0-23" name="__codelineno-0-23" href="#__codelineno-0-23"></a><span class="w">        </span><span class="nt">sv_power_offsets_db</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> G05</span><span class="p">:</span><span class="w"> </span><span class="nv">+3.0</span><span class="p p-Indicator">,</span><span class="nt"> G13</span><span class="p">:</span><span class="w"> </span><span class="nv">-2.0</span><span class="w"> </span><span class="p p-Indicator">}</span>
+</span><span id="__span-0-24"><a id="__codelineno-0-24" name="__codelineno-0-24" href="#__codelineno-0-24"></a><span class="w">      </span><span class="nt">GPS_L2</span><span class="p">:</span><span class="w">     </span><span class="p p-Indicator">{</span><span class="nt"> enabled</span><span class="p">:</span><span class="w"> </span><span class="nv">true</span><span class="p p-Indicator">,</span><span class="nt">  common_power_dbm</span><span class="p">:</span><span class="w"> </span><span class="nv">-130.0</span><span class="w"> </span><span class="p p-Indicator">}</span>
+</span><span id="__span-0-25"><a id="__codelineno-0-25" name="__codelineno-0-25" href="#__codelineno-0-25"></a><span class="w">      </span><span class="nt">GPS_L5</span><span class="p">:</span><span class="w">     </span><span class="p p-Indicator">{</span><span class="nt"> enabled</span><span class="p">:</span><span class="w"> </span><span class="nv">false</span><span class="p p-Indicator">,</span><span class="nt"> common_power_dbm</span><span class="p">:</span><span class="w"> </span><span class="nv">-125.0</span><span class="w"> </span><span class="p p-Indicator">}</span>
+</span><span id="__span-0-26"><a id="__codelineno-0-26" name="__codelineno-0-26" href="#__codelineno-0-26"></a><span class="w">      </span><span class="nt">Galileo_E1</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> enabled</span><span class="p">:</span><span class="w"> </span><span class="nv">true</span><span class="p p-Indicator">,</span><span class="nt">  common_power_dbm</span><span class="p">:</span><span class="w"> </span><span class="nv">-127.0</span><span class="p p-Indicator">,</span><span class="nt"> max_sats</span><span class="p">:</span><span class="w"> </span><span class="nv">6</span><span class="w"> </span><span class="p p-Indicator">}</span>
+</span><span id="__span-0-27"><a id="__codelineno-0-27" name="__codelineno-0-27" href="#__codelineno-0-27"></a><span class="w">      </span><span class="nt">Beidou_B1I</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> enabled</span><span class="p">:</span><span class="w"> </span><span class="nv">false</span><span class="p p-Indicator">,</span><span class="nt"> common_power_dbm</span><span class="p">:</span><span class="w"> </span><span class="nv">-130.0</span><span class="w"> </span><span class="p p-Indicator">}</span>
+</span><span id="__span-0-28"><a id="__codelineno-0-28" name="__codelineno-0-28" href="#__codelineno-0-28"></a><span class="w">      </span><span class="nt">Beidou_B1C</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> enabled</span><span class="p">:</span><span class="w"> </span><span class="nv">false</span><span class="p p-Indicator">,</span><span class="nt"> common_power_dbm</span><span class="p">:</span><span class="w"> </span><span class="nv">-130.0</span><span class="w"> </span><span class="p p-Indicator">}</span>
+</span><span id="__span-0-29"><a id="__codelineno-0-29" name="__codelineno-0-29" href="#__codelineno-0-29"></a><span class="w">      </span><span class="nt">GLONASS_L1</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> enabled</span><span class="p">:</span><span class="w"> </span><span class="nv">false</span><span class="p p-Indicator">,</span><span class="nt"> common_power_dbm</span><span class="p">:</span><span class="w"> </span><span class="nv">-131.0</span><span class="w"> </span><span class="p p-Indicator">}</span>
+</span><span id="__span-0-30"><a id="__codelineno-0-30" name="__codelineno-0-30" href="#__codelineno-0-30"></a><span class="w">      </span><span class="nt">GLONASS_L2</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> enabled</span><span class="p">:</span><span class="w"> </span><span class="nv">false</span><span class="p p-Indicator">,</span><span class="nt"> common_power_dbm</span><span class="p">:</span><span class="w"> </span><span class="nv">-131.0</span><span class="w"> </span><span class="p p-Indicator">}</span>
+</span><span id="__span-0-31"><a id="__codelineno-0-31" name="__codelineno-0-31" href="#__codelineno-0-31"></a>
+</span><span id="__span-0-32"><a id="__codelineno-0-32" name="__codelineno-0-32" href="#__codelineno-0-32"></a><span class="w">  </span><span class="c1"># ── Jammers (omit the section for none) ──</span>
+</span><span id="__span-0-33"><a id="__codelineno-0-33" name="__codelineno-0-33" href="#__codelineno-0-33"></a><span class="w">  </span><span class="nt">interference</span><span class="p">:</span>
+</span><span id="__span-0-34"><a id="__codelineno-0-34" name="__codelineno-0-34" href="#__codelineno-0-34"></a><span class="w">    </span><span class="nt">emitter_file</span><span class="p">:</span><span class="w"> </span><span class="s">"config/jammers.csv"</span>
+</span><span id="__span-0-35"><a id="__codelineno-0-35" name="__codelineno-0-35" href="#__codelineno-0-35"></a>
+</span><span id="__span-0-36"><a id="__codelineno-0-36" name="__codelineno-0-36" href="#__codelineno-0-36"></a><span class="w">  </span><span class="c1"># ── Receiver noise (omit the section, or set -.inf, for none) ──</span>
+</span><span id="__span-0-37"><a id="__codelineno-0-37" name="__codelineno-0-37" href="#__codelineno-0-37"></a><span class="w">  </span><span class="nt">receiver_noise</span><span class="p">:</span>
+</span><span id="__span-0-38"><a id="__codelineno-0-38" name="__codelineno-0-38" href="#__codelineno-0-38"></a><span class="w">    </span><span class="nt">psd_dbm_hz</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">-174.0</span><span class="w">                      </span><span class="c1"># thermal floor, dBm/Hz</span>
+</span><span id="__span-0-39"><a id="__codelineno-0-39" name="__codelineno-0-39" href="#__codelineno-0-39"></a><span class="w">    </span><span class="nt">seed</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1234</span><span class="w">                              </span><span class="c1"># optional: the same noise every run</span>
+</span><span id="__span-0-40"><a id="__codelineno-0-40" name="__codelineno-0-40" href="#__codelineno-0-40"></a>
+</span><span id="__span-0-41"><a id="__codelineno-0-41" name="__codelineno-0-41" href="#__codelineno-0-41"></a><span class="w">  </span><span class="c1"># ── Antenna array: one entry per element ──</span>
+</span><span id="__span-0-42"><a id="__codelineno-0-42" name="__codelineno-0-42" href="#__codelineno-0-42"></a><span class="w">  </span><span class="nt">antenna_array</span><span class="p">:</span>
+</span><span id="__span-0-43"><a id="__codelineno-0-43" name="__codelineno-0-43" href="#__codelineno-0-43"></a><span class="w">    </span><span class="nt">elements</span><span class="p">:</span>
+</span><span id="__span-0-44"><a id="__codelineno-0-44" name="__codelineno-0-44" href="#__codelineno-0-44"></a><span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">id</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ANT_1</span>
+</span><span id="__span-0-45"><a id="__codelineno-0-45" name="__codelineno-0-45" href="#__codelineno-0-45"></a><span class="w">        </span><span class="nt">lever_arm</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">0.0</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">-0.05</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">0.0</span><span class="p p-Indicator">]</span><span class="w">        </span><span class="c1"># forward, right, down (metres)</span>
+</span><span id="__span-0-46"><a id="__codelineno-0-46" name="__codelineno-0-46" href="#__codelineno-0-46"></a><span class="w">        </span><span class="nt">orientation</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">0.0</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">0.0</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">0.0</span><span class="p p-Indicator">]</span><span class="w">        </span><span class="c1"># yaw, pitch, roll (degrees)</span>
+</span><span id="__span-0-47"><a id="__codelineno-0-47" name="__codelineno-0-47" href="#__codelineno-0-47"></a><span class="w">        </span><span class="nt">pattern</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">isotropic</span>
+</span><span id="__span-0-48"><a id="__codelineno-0-48" name="__codelineno-0-48" href="#__codelineno-0-48"></a><span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">id</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ANT_2</span>
+</span><span id="__span-0-49"><a id="__codelineno-0-49" name="__codelineno-0-49" href="#__codelineno-0-49"></a><span class="w">        </span><span class="nt">lever_arm</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">0.0</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">0.05</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">0.0</span><span class="p p-Indicator">]</span>
+</span><span id="__span-0-50"><a id="__codelineno-0-50" name="__codelineno-0-50" href="#__codelineno-0-50"></a><span class="w">        </span><span class="nt">orientation</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">0.0</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">0.0</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">0.0</span><span class="p p-Indicator">]</span>
+</span></code></pre></div>
+<h3 id="time-and-place">Time and place<a class="headerlink" href="#time-and-place" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Default</th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>start_epoch_utc</code></td>
+<td><code>2026-01-15T12:00:00Z</code></td>
+<td>Scenario start. Also selects the navigation file.</td>
+</tr>
+<tr>
+<td><code>duration_s</code></td>
+<td><code>60.0</code></td>
+<td>Length of the scenario. The run is <code>duration_s / frame_period_s</code> frames.</td>
+</tr>
+<tr>
+<td><code>rx_latitude</code>, <code>rx_longitude</code>, <code>rx_altitude_m</code></td>
+<td>Paris</td>
+<td>Static receiver position (WGS-84)</td>
+</tr>
+<tr>
+<td><code>rx_orientation</code></td>
+<td><code>[0, 0, 0]</code></td>
+<td>Static attitude: yaw, pitch, roll, in degrees, Z-Y-X</td>
+</tr>
+<tr>
+<td><code>receiver_trajectory</code></td>
+<td><code>null</code></td>
+<td>Path to a <a href="inputs.html#trajectory-csv">trajectory CSV</a> (on the server). Overrides the static fields.</td>
+</tr>
+<tr>
+<td><code>elevation_mask_deg</code></td>
+<td><code>10.0</code></td>
+<td>Satellites below this elevation are not generated</td>
+</tr>
+</tbody>
+</table>
+<h3 id="satellites">Satellites<a class="headerlink" href="#satellites" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Default</th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>rinex_nav_file</code></td>
+<td><code>null</code></td>
+<td>A path on the server, or <code>null</code> to search <code>data/rinex/</code> and <code>tests/data/</code> for the scenario date (up to five days earlier)</td>
+</tr>
+<tr>
+<td><code>constellations.&lt;KEY&gt;.enabled</code></td>
+<td><code>false</code> (<code>GPS_L1</code>: <code>true</code>)</td>
+<td>Generate this signal</td>
+</tr>
+<tr>
+<td><code>…common_power_dbm</code></td>
+<td><code>-130.0</code></td>
+<td>Received power for every satellite of this signal</td>
+</tr>
+<tr>
+<td><code>…sv_power_offsets_db</code></td>
+<td><code>{}</code></td>
+<td>Per-satellite adjustment in dB, added to the common power</td>
+</tr>
+<tr>
+<td><code>…max_sats</code></td>
+<td>all visible</td>
+<td>Keep at most this many satellites of this constellation, in RINEX order</td>
+</tr>
+</tbody>
+</table>
+<p>Valid keys are <code>GPS_L1</code>, <code>GPS_L2</code>, <code>GPS_L5</code>, <code>Galileo_E1</code>, <code>Beidou_B1I</code>, <code>Beidou_B1C</code>,
+<code>GLONASS_L1</code> and <code>GLONASS_L2</code>. The <a href="signals.html">signals table</a> gives each one's modulation,
+carrier and band.</p>
+<p>Power is the <strong>total power of the signal</strong> at the antenna. A sample rate narrower than the signal
+emits proportionally less of it, as a real front end would.</p>
+<h3 id="antenna-elements">Antenna elements<a class="headerlink" href="#antenna-elements" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Default</th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td><code>ANT_1</code></td>
+<td>Name for the element</td>
+</tr>
+<tr>
+<td><code>lever_arm</code></td>
+<td><code>[0, 0, 0]</code></td>
+<td>Offset from the receiver reference point in body axes, forward-right-down, in metres</td>
+</tr>
+<tr>
+<td><code>orientation</code></td>
+<td><code>[0, 0, 0]</code></td>
+<td>Boresight relative to the body: yaw, pitch, roll in degrees</td>
+</tr>
+<tr>
+<td><code>pattern</code></td>
+<td><code>isotropic</code></td>
+<td>See below</td>
+</tr>
+</tbody>
+</table>
+<p><code>pattern</code> takes one of:</p>
+<ul>
+<li><strong>A built-in</strong>: <code>isotropic</code> (RHCP, unit gain), <code>rhcp</code>, <code>lhcp</code>, <code>vpol</code>, <code>hpol</code>, <code>vdop</code> or <code>hdop</code>
+  (the last two are dipoles with sin θ gain).</li>
+<li><strong>A CST export</strong>: a path to a CST far-field <code>.txt</code> file on the server. Gain, polarisation and
+  group delay are interpolated in angle.</li>
+<li><strong>Several CST exports by frequency</strong>: a map from frequency in Hz to file path. The pattern is
+  interpolated between frequencies.</li>
+</ul>
+<p>A CST export is CST's "Export &gt; Farfield" ASCII table: one header line with units in brackets,
+an optional line of dashes, one row per direction. Columns are found by name, in any order:
+<code>Theta</code> and <code>Phi</code>, then <code>Abs(...)</code> and <code>Phase(...)</code> of either <code>Theta</code>/<code>Phi</code> or <code>Left</code>/<code>Right</code>.
+<code>Abs(Grlz)</code> (or <code>Abs(Gain)</code>, <code>Abs(Dir.)</code>) and <code>Ax.Ratio</code> or <code>1/Ax.Ratio</code> are optional, and
+are checked against the components on load. Magnitudes in dB are field dB (dBi); phases in
+degrees. Copol/Cross exports are refused: re-export as Theta/Phi or Left/Right. The grid can
+come in any order, step or range, θ from −180 to 180 included; φ must cover the full circle.
+Directions outside the file's θ range (the back of a hemisphere export) get zero gain.</p>
+<p>θ is measured from the element's +z and φ from its +x. An antenna whose CST boresight is +z
+points down in the forward-right-down body frame; <code>orientation: [0, 0, 180]</code> turns it to the sky.</p>
+<p>A CST export is read as the field the antenna radiates, in CST's exp(+jωt) convention
+(confirmed on real exports of RHCP antennas); the element receives by reciprocity. Patterns from
+a tool that uses exp(−jωt) must be conjugated first, or an RHCP antenna will come out LHCP.</p>
+<p>Satellite power (<code>common_power_dbm</code> and its offsets) is the signal's total power, all
+components together (E1 B and C, L5 I and Q), as an ideal 0 dBic RHCP antenna would receive it. Each element's pattern scales it from there: an upright <code>isotropic</code> element receives it
+unchanged above its horizon; a linear one, 3 dB less; a satellite behind an element arrives through
+its cross-polar back hemisphere and is lost.</p>
+<div class="language-yaml highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="nt">pattern</span><span class="p">:</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="w">  </span><span class="nt">1227.6e6</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">patterns/ant_L2.txt</span>
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="w">  </span><span class="nt">1575.42e6</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">patterns/ant_L1.txt</span>
+</span></code></pre></div>
+<p>Element <em>m</em> is generated for every enabled band, so the run writes <code>bands × elements</code> streams.</p>
+<h3 id="interference">Interference<a class="headerlink" href="#interference" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Default</th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>interference.emitter_file</code></td>
+<td>none</td>
+<td>Path to an <a href="inputs.html#emitter-csv">emitter CSV</a> (on the server). Leave it out for no jammers.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="receiver-noise">Receiver noise<a class="headerlink" href="#receiver-noise" title="Permanent link">&para;</a></h3>
+<p>The receiver's thermal noise is part of the scenario. The server adds it on the GPU before the
+frame leaves, independently for each element and band.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Default</th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>receiver_noise.psd_dbm_hz</code></td>
+<td><code>-.inf</code></td>
+<td>One-sided noise density in dBm/Hz. −174 is thermal noise at 290 K. Each complex sample carries N₀ × <code>sample_rate_hz</code> of noise power, half in I and half in Q. At 12.276 MHz, −174 dBm/Hz is a −103.1 dBm floor.</td>
+</tr>
+<tr>
+<td><code>receiver_noise.enabled</code></td>
+<td><code>true</code></td>
+<td><code>false</code> adds no noise but keeps the level written down</td>
+</tr>
+<tr>
+<td><code>receiver_noise.seed</code></td>
+<td>drawn per run</td>
+<td>64-bit seed. With a seed, the noise is the same however the frames are batched. Without one, the server draws a seed, logs it and reports it to the client, so a run can be repeated.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>No noise at all</strong> is the default. Leave the block out, set <code>psd_dbm_hz: -.inf</code> (or <code>"-inf"</code>),
+or set <code>enabled: false</code>, and noise generation is bypassed completely. No kernel runs and nothing
+passes over the buffer, so it costs no time. Use this for hardware tests with RF in the loop, where
+the real front end adds the noise, and for metrology on the clean signal. A very low finite level
+is not a bypass: the kernel still runs.</p>
+<p>The server reports what it did to the client, with <code>noise_added</code>, <code>noise_psd_dbm_hz</code> and
+<code>noise_seed</code>, in its ready status and in every frame header. The clients never add noise on top of
+it.</p>
+<h2 id="simulator-parameters">Simulator parameters<a class="headerlink" href="#simulator-parameters" title="Permanent link">&para;</a></h2>
+<p><code>config/simulator_params.yaml</code>, as shipped:</p>
+<div class="language-yaml highlight"><span class="filename">config/simulator_params.yaml</span><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="nt">simulator</span><span class="p">:</span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="w">  </span><span class="nt">frame_period_s</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">100e-3</span><span class="w">          </span><span class="c1"># one frame = 100 ms of signal</span>
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="w">  </span><span class="nt">channel_period_s</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1e-3</span><span class="w">          </span><span class="c1"># geometry snapshot every 1 ms</span>
+</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="w">  </span><span class="nt">sample_rate_hz</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">12.276e6</span><span class="w">        </span><span class="c1"># all bands</span>
+</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="w">  </span><span class="nt">carrier_freq_hz</span><span class="p">:</span><span class="w">                </span><span class="c1"># centre of each RF band's stream</span>
+</span><span id="__span-2-6"><a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a><span class="w">    </span><span class="nt">L1</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1575.42e6</span>
+</span><span id="__span-2-7"><a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a><span class="w">    </span><span class="nt">L2</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1227.60e6</span>
+</span><span id="__span-2-8"><a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a><span class="w">    </span><span class="nt">L5</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1176.45e6</span>
+</span><span id="__span-2-9"><a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a><span class="w">    </span><span class="nt">B1</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1561.098e6</span>
+</span><span id="__span-2-10"><a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a><span class="w">    </span><span class="nt">G1</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1602.0e6</span>
+</span><span id="__span-2-11"><a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a><span class="w">    </span><span class="nt">G2</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1246.0e6</span>
+</span><span id="__span-2-12"><a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a>
+</span><span id="__span-2-13"><a id="__codelineno-2-13" name="__codelineno-2-13" href="#__codelineno-2-13"></a><span class="w">  </span><span class="nt">polyphase_L</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">256</span><span class="w">                </span><span class="c1"># delay step = 1/256 sample</span>
+</span><span id="__span-2-14"><a id="__codelineno-2-14" name="__codelineno-2-14" href="#__codelineno-2-14"></a><span class="w">  </span><span class="nt">polyphase_taps</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">24</span><span class="w">              </span><span class="c1"># BPSK emitters, CW/FM band limit</span>
+</span><span id="__span-2-15"><a id="__codelineno-2-15" name="__codelineno-2-15" href="#__codelineno-2-15"></a><span class="w">  </span><span class="nt">satellite_polyphase_taps</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">16</span><span class="w">    </span><span class="c1"># satellites</span>
+</span><span id="__span-2-16"><a id="__codelineno-2-16" name="__codelineno-2-16" href="#__codelineno-2-16"></a><span class="w">  </span><span class="nt">polyphase_beta</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">8.0</span>
+</span><span id="__span-2-17"><a id="__codelineno-2-17" name="__codelineno-2-17" href="#__codelineno-2-17"></a><span class="w">  </span><span class="nt">polyphase_cutoff_frac</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.85</span>
+</span><span id="__span-2-18"><a id="__codelineno-2-18" name="__codelineno-2-18" href="#__codelineno-2-18"></a>
+</span><span id="__span-2-19"><a id="__codelineno-2-19" name="__codelineno-2-19" href="#__codelineno-2-19"></a><span class="w">  </span><span class="nt">atmosphere</span><span class="p">:</span>
+</span><span id="__span-2-20"><a id="__codelineno-2-20" name="__codelineno-2-20" href="#__codelineno-2-20"></a><span class="w">    </span><span class="nt">iono_model</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">klobuchar</span><span class="w">         </span><span class="c1"># klobuchar | bdgim | none</span>
+</span><span id="__span-2-21"><a id="__codelineno-2-21" name="__codelineno-2-21" href="#__codelineno-2-21"></a><span class="w">    </span><span class="nt">tropo_model</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">saastamoinen</span><span class="w">     </span><span class="c1"># saastamoinen | none</span>
+</span><span id="__span-2-22"><a id="__codelineno-2-22" name="__codelineno-2-22" href="#__codelineno-2-22"></a><span class="w">    </span><span class="nt">klobuchar_source</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">gps</span><span class="w">         </span><span class="c1"># gps (GPSA/GPSB) | bds (BDSA/BDSB)</span>
+</span><span id="__span-2-23"><a id="__codelineno-2-23" name="__codelineno-2-23" href="#__codelineno-2-23"></a><span class="w">    </span><span class="nt">bdgim_alpha</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span><span class="w">             </span><span class="c1"># 9 coefficients in TECu, required for bdgim</span>
+</span><span id="__span-2-24"><a id="__codelineno-2-24" name="__codelineno-2-24" href="#__codelineno-2-24"></a><span class="w">    </span><span class="nt">rel_humidity</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.7</span>
+</span><span id="__span-2-25"><a id="__codelineno-2-25" name="__codelineno-2-25" href="#__codelineno-2-25"></a>
+</span><span id="__span-2-26"><a id="__codelineno-2-26" name="__codelineno-2-26" href="#__codelineno-2-26"></a><span class="nt">pipeline</span><span class="p">:</span>
+</span><span id="__span-2-27"><a id="__codelineno-2-27" name="__codelineno-2-27" href="#__codelineno-2-27"></a><span class="w">  </span><span class="nt">enable_telemetry</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+</span><span id="__span-2-28"><a id="__codelineno-2-28" name="__codelineno-2-28" href="#__codelineno-2-28"></a><span class="w">  </span><span class="nt">batch_size</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">10</span>
+</span><span id="__span-2-29"><a id="__codelineno-2-29" name="__codelineno-2-29" href="#__codelineno-2-29"></a>
+</span><span id="__span-2-30"><a id="__codelineno-2-30" name="__codelineno-2-30" href="#__codelineno-2-30"></a><span class="nt">debug</span><span class="p">:</span>
+</span><span id="__span-2-31"><a id="__codelineno-2-31" name="__codelineno-2-31" href="#__codelineno-2-31"></a><span class="w">  </span><span class="nt">freeze_nav_bit</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span><span class="w">           </span><span class="c1"># force navigation data to +1</span>
+</span><span id="__span-2-32"><a id="__codelineno-2-32" name="__codelineno-2-32" href="#__codelineno-2-32"></a><span class="w">  </span><span class="nt">freeze_dynamics</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span><span class="w">          </span><span class="c1"># zero delay and Doppler</span>
+</span></code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Default</th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>frame_period_s</code></td>
+<td><code>0.1</code></td>
+<td>Signal per frame, and the unit of client requests</td>
+</tr>
+<tr>
+<td><code>channel_period_s</code></td>
+<td><code>0.001</code></td>
+<td>Spacing of exact geometry evaluations. Delays between them use cubic Hermite interpolation.</td>
+</tr>
+<tr>
+<td><code>sample_rate_hz</code></td>
+<td><code>24.552e6</code> (file: <code>12.276e6</code>)</td>
+<td>Complex sample rate, as one number or a map per RF band</td>
+</tr>
+<tr>
+<td><code>carrier_freq_hz</code></td>
+<td>nominal per band</td>
+<td>Centre frequency of each RF band's output (<code>L1</code>, <code>L2</code>, <code>L5</code>, <code>B1</code>, <code>G1</code>, <code>G2</code>)</td>
+</tr>
+<tr>
+<td><code>polyphase_L</code></td>
+<td><code>256</code></td>
+<td>Fractional-delay resolution: 1/L sample. It sets only the table size, not the cost.</td>
+</tr>
+<tr>
+<td><code>polyphase_taps</code>, <code>_beta</code>, <code>_cutoff_frac</code></td>
+<td><code>24</code>, <code>8.0</code>, <code>0.85</code></td>
+<td>Delay filter design, for jammers and the CW/FM band limit. See <a href="#accuracy-and-speed">Accuracy and speed</a> before changing them.</td>
+</tr>
+<tr>
+<td><code>satellite_polyphase_taps</code></td>
+<td>unset (file: <code>16</code>)</td>
+<td>Delay filter length for satellites only. Unset means <code>polyphase_taps</code>. Satellites sit far enough below the noise that 16 taps add no error you can measure at <code>polyphase_L: 256</code>, and they cut the satellite kernel by about a fifth. Jammers keep <code>polyphase_taps</code>. See <a href="#accuracy-and-speed">Accuracy and speed</a>.</td>
+</tr>
+<tr>
+<td><code>atmosphere.iono_model</code></td>
+<td><code>klobuchar</code></td>
+<td>Ionosphere injected into the signal. <code>bdgim</code> is provisional. <code>none</code> gives a vacuum.</td>
+</tr>
+<tr>
+<td><code>atmosphere.tropo_model</code></td>
+<td><code>saastamoinen</code></td>
+<td>Troposphere. <code>none</code> turns it off.</td>
+</tr>
+<tr>
+<td><code>atmosphere.klobuchar_source</code></td>
+<td><code>gps</code></td>
+<td>Which broadcast coefficients from the RINEX header drive Klobuchar</td>
+</tr>
+<tr>
+<td><code>continuity_tolerance_m</code>, <code>_deg</code></td>
+<td><code>0.001</code>, <code>0.01</code></td>
+<td>Largest jump allowed between trajectory segments</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition warning">
+<p class="admonition-title">Use one sample rate with <code>deploy_client.py</code></p>
+<p>The server accepts a different rate per RF band, but the recording client records a single
+<code>fs</code> in <code>recording.json</code>, and the receiver noise is scaled by a single rate too. Keep <code>sample_rate_hz</code> a single number
+when you record with <code>deploy_client.py</code>.</p>
+</div>
+<h3 id="choosing-a-sample-rate">Choosing a sample rate<a class="headerlink" href="#choosing-a-sample-rate" title="Permanent link">&para;</a></h3>
+<p>The sample rate <strong>is</strong> the bandwidth. Every signal is band-limited to it before it is delayed:
+flat to 0.6 × Nyquist, −6 dB at about 0.78 × Nyquist. Code timing is exact at any rate, so choose
+by the bandwidth you need, not to suit the chip rate.</p>
+<table>
+<thead>
+<tr>
+<th><code>sample_rate_hz</code></th>
+<th>Flat to</th>
+<th>Main lobes fully inside</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>6.138 MHz</td>
+<td>±1.84 MHz</td>
+<td>GPS L1 C/A, L2C, GLONASS (centre channels)</td>
+</tr>
+<tr>
+<td>12.276 MHz</td>
+<td>±3.68 MHz</td>
+<td>All but L5</td>
+</tr>
+<tr>
+<td>24.552 MHz</td>
+<td>±7.37 MHz</td>
+<td>All but L5, including Galileo E1's BOC(6,1) lobes</td>
+</tr>
+<tr>
+<td>40.92 MHz</td>
+<td>±12.3 MHz</td>
+<td>All, including L5</td>
+</tr>
+</tbody>
+</table>
+<p>A signal wider than the flat band is still generated, band-limited, and the server logs a warning.
+GLONASS FDMA channels sit between −3.94 and +3.38 MHz from 1602 MHz, so at 12.276 MHz the lowest
+channels reach past the flat band. Use 24.552 MHz if you need every channel flat.</p>
+<p>Data volume and GPU time both grow linearly with the rate. See <a href="../benchmarks.html">Performance</a>.</p>
+<h3 id="timing-rules">Timing rules<a class="headerlink" href="#timing-rules" title="Permanent link">&para;</a></h3>
+<div class="arithmatex">\[T_s \ll T_\text{channel} \le T_\text{frame}\]</div>
+<ul>
+<li><span class="arithmatex">\(T_\text{frame} / T_\text{channel}\)</span> must be an integer.</li>
+<li><span class="arithmatex">\(T_\text{channel} \times F_s\)</span> must be an integer, so that each snapshot covers a whole number
+  of samples. At 1 ms, any rate that is a whole number of kHz works.</li>
+</ul>
+<h3 id="accuracy-and-speed">Accuracy and speed<a class="headerlink" href="#accuracy-and-speed" title="Permanent link">&para;</a></h3>
+<p>A few settings trade signal accuracy for frame time. Two questions decide whether changing one
+is worth it: how accurate each signal has to be, and which stage limits your frame.</p>
+<p><strong>How accurate a signal has to be depends on its power.</strong> An error matters when it shows above the
+noise. A satellite at −130 dBm sits about 27 dB below thermal noise in 12 MHz. A waveform error
+60 dB below it is 87 dB under the noise, where nothing can see it. A jammer at J/N 70 dB sits
+70 dB above the noise, so the same −60 dB error would be 10 dB <em>above</em> the noise, where an
+adaptive array can see it. Satellites tolerate −60 dB. Strong jammers need −90 dB or better.</p>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Accuracy</th>
+<th>Speed, measured</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>polyphase_L</code></td>
+<td>Sets the largest waveform error in the generator: each delay is rounded to 1/L sample. At 256 that is −56 dB of the signal for a flat spectrum (E1, L5) and −68 dB for L1 C/A. Each 4× in L lowers it by about 12 dB.</td>
+<td>1024 costs nothing measurable. Only the coefficient table grows (98 KB at 24 taps).</td>
+</tr>
+<tr>
+<td><code>satellite_polyphase_taps</code></td>
+<td>16 (the file's value) adds nothing measurable to the 1/256 rounding: −67.8 dB total against −67.7 dB at 24 taps (L1 C/A). The band edge rolls off earlier: −0.8 dB at 0.7 × Nyquist instead of −0.15 dB. In-band power drops by 0.003 dB for L1 C/A, and by up to 0.09 dB for a flat spectrum.</td>
+<td>The satellite kernel is 1.22× faster than at 24, and a 16-element frame 7 to 9 ms shorter. No change at 1 or 4 elements.</td>
+</tr>
+<tr>
+<td><code>polyphase_taps</code></td>
+<td>24 taps hold the filter's own error to −89 to −91 dB, which strong jammers need. At 16 it rises to −75 to −84 dB, only 5 dB under the noise for a jammer at J/N 70 dB. Keep 24.</td>
+<td>Not measured for jammers.</td>
+</tr>
+<tr>
+<td><code>polyphase_beta</code>, <code>polyphase_cutoff_frac</code></td>
+<td>Shape the filter. A lower β flattens the passband but costs accuracy: 16 taps at β 6 reach only −68 dB. Keep 8.0 and 0.85.</td>
+<td>No effect: the cost is in the tap count.</td>
+</tr>
+<tr>
+<td><code>channel_period_s</code></td>
+<td>Delays between snapshots are interpolated. The worst error, at frame edges, grows with the square of the spacing times line-of-sight acceleration. At 1 ms it is negligible for anything. At 10 ms, a 5 g manoeuvre reaches 2 × 10⁻³ L1 cycles, and a 250 m/s fly-by 100 m from a jammer reaches 2 × 10⁻².</td>
+<td>2 ms changes nothing measurable at 1 or 16 elements.</td>
+</tr>
+<tr>
+<td><code>sample_rate_hz</code></td>
+<td>Sets the bandwidth. See <a href="#choosing-a-sample-rate">Choosing a sample rate</a>.</td>
+<td>Data volume and GPU time grow linearly with it.</td>
+</tr>
+</tbody>
+</table>
+<p>The 16-tap satellite filter is safe only while the delay rounding dominates. At
+<code>polyphase_L: 4096</code> the rounding drops to −80 dB, below the 16-tap filter's −75 dB. Raise
+<code>satellite_polyphase_taps</code> back to 24 if you raise L that far.</p>
+<p><strong>Each setting helps only when its stage limits the frame.</strong> Measured on an NVIDIA RTX PRO 4000
+Blackwell with GPS L1, GPS L2 and Galileo E1 at 24.552 MHz, 17 satellites, writing into
+page-locked buffers as the shared-memory transport does. Times are ms per 100 ms frame, so under
+100 is real time. Jammers are per band carrier: 100 on L1 and 100 on L2.</p>
+<table>
+<thead>
+<tr>
+<th>Elements</th>
+<th>Jammers</th>
+<th>Satellites at 24 taps</th>
+<th>Satellites at 16 taps (the file's value)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>none</td>
+<td>89</td>
+<td>92</td>
+</tr>
+<tr>
+<td>4</td>
+<td>none</td>
+<td>98</td>
+<td>97</td>
+</tr>
+<tr>
+<td>16</td>
+<td>none</td>
+<td>96</td>
+<td>89</td>
+</tr>
+<tr>
+<td>1</td>
+<td>100 CW</td>
+<td>120</td>
+<td>126</td>
+</tr>
+<tr>
+<td>16</td>
+<td>100 CW</td>
+<td>183</td>
+<td>175</td>
+</tr>
+<tr>
+<td>16</td>
+<td>100 BPSK</td>
+<td>445</td>
+<td>436</td>
+</tr>
+<tr>
+<td>16</td>
+<td>100 FM</td>
+<td></td>
+<td>231</td>
+</tr>
+</tbody>
+</table>
+<p>A single run varies by about ±5 ms, so the 1- and 4-element differences are noise.</p>
+<p>Since the pipeline overlaps each frame's copy out with the next frame's computation (also
+2026-11-14), the same configurations at 16 taps run at 74 ms (1 element), 58 ms (16
+elements), 81 ms (1 element, 100 CW) and 116 ms (16 elements, 100 CW), measured in another
+session.</p>
+<ul>
+<li><strong>1 to 4 elements:</strong> the host limits the frame (geometry and issuing the GPU work), and the GPU
+  waits on it. None of the settings above help.</li>
+<li><strong>16 elements, few jammers:</strong> the satellite kernel is a large share of the GPU time. This is
+  where <code>satellite_polyphase_taps</code> pays.</li>
+<li><strong>Many jammers:</strong> the jammer kernels dominate. Fewer jammers or a lower sample rate help; the
+  filter settings barely do. FM costs a little more than CW: 231 ms per frame at 16 elements
+  with 100 FM per carrier, against about 180 for CW (measured in a later session than the
+  rest of the table).</li>
+</ul>
+<p>To measure your own scenario, change the setting in <code>config/simulator_params.yaml</code> and run, for
+example:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>python<span class="w"> </span>scripts/benchmark_stages.py<span class="w"> </span>--bands<span class="w"> </span>GPS_L1<span class="w"> </span>GPS_L2<span class="w"> </span>Galileo_E1<span class="w"> </span>--fs<span class="w"> </span><span class="m">24</span>.552e6<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="w">    </span>--elements<span class="w"> </span><span class="m">1</span><span class="w"> </span><span class="m">16</span><span class="w"> </span>--jammers<span class="w"> </span><span class="m">0</span><span class="w"> </span><span class="m">100</span><span class="w"> </span>--jammer-type<span class="w"> </span>CW<span class="w"> </span>--pinned
+</span></code></pre></div>
+<p>Run the baseline in the same session: host speed differs between machines and between sessions on
+the same cloud host, by up to 1.6× at 1 element.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../deploy/monitoring.html" class="md-footer__link md-footer__link--prev" aria-label="Previous: Monitoring">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Monitoring
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="signals.html" class="md-footer__link md-footer__link--next" aria-label="Next: Signals &amp; interference">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Signals & interference
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      GNSS Testbed Simulator
+    </div>
+  
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.indexes", "navigation.top", "navigation.footer", "navigation.instant", "navigation.tracking", "search.suggest", "search.highlight", "content.code.copy", "content.code.annotate", "content.tabs.link", "toc.follow"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../assets/mathjax.js"></script>
+      
+        <script src="../assets/vendor/tex-svg.js"></script>
+      
+        <script src="../assets/vendor/mermaid.min.js"></script>
+      
+    
+  </body>
+</html>
